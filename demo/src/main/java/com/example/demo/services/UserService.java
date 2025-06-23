@@ -1,6 +1,6 @@
 package com.example.demo.services;
 
-import com.example.demo.entities.User;
+import com.example.demo.CreationTache.entities.User;
 import com.example.demo.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
