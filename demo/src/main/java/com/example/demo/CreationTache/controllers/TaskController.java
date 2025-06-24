@@ -1,11 +1,9 @@
 package com.example.demo.CreationTache.controllers;
 import com.example.demo.CreationTache.entities.Task;
 import com.example.demo.CreationTache.services.TaskService;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
-
 import java.util.List;
 
 @RestController
@@ -30,7 +28,6 @@ public class TaskController {
         Task savedTask = taskService.saveTask(task);
         return ResponseEntity.ok(savedTask);
     }
-
 
     @PutMapping("/{id}")
     public Task updateTask(@PathVariable Long id, @RequestBody Task task) {

@@ -29,9 +29,4 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    public User(String firstname, String lastname) {
-        this.firstname = firstname;
-        this.lastname = lastname;
-    }
-
 }

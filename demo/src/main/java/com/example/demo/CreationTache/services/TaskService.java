@@ -1,10 +1,8 @@
 package com.example.demo.CreationTache.services;
-
 import com.example.demo.CreationTache.entities.Task;
 import com.example.demo.CreationTache.repositories.TaskRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -35,7 +33,9 @@ public class TaskService {
         return taskRepository.findById(id).map(task -> {
             task.setTitle(updatedTask.getTitle());
             task.setDescription(updatedTask.getDescription());
-            task.setCompleted(updatedTask.isCompleted());
+            task.setStatus(updatedTask.getStatus());
+            task.setPriority(updatedTask.getPriority());
+            task.setDeadline(updatedTask.getDeadline());
             task.setAssignedTo(updatedTask.getAssignedTo());
             task.setProject(updatedTask.getProject());
             return taskRepository.save(task);
