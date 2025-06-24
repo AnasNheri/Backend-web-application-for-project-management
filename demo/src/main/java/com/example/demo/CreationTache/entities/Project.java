@@ -15,7 +15,7 @@ public class Project {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long project_id;
 
     @Column(nullable = false)
     private String name;
@@ -26,7 +26,7 @@ public class Project {
 
     @ManyToMany
     @JoinTable(
-            name = "project_members",
+            name = "users",
             joinColumns = @JoinColumn(name = "project_id"),
             inverseJoinColumns = @JoinColumn(name = "user_id")
     )

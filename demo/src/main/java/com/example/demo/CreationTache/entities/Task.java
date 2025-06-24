@@ -9,6 +9,7 @@ import lombok.AllArgsConstructor;
 import java.util.Date;
 
 @Entity
+@Table(name = "tasks")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,7 +18,7 @@ public class Task {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long task_id;
 
     private String title;
 

@@ -13,7 +13,7 @@ public class Message {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private int message_id;
 
     private String content;
 

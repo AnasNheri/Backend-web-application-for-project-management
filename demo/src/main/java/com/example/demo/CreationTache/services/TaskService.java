@@ -29,6 +29,7 @@ public class TaskService {
         return taskRepository.save(task);
     }
 
+
     public Task updateTask(Long id, Task updatedTask) {
         return taskRepository.findById(id).map(task -> {
             task.setTitle(updatedTask.getTitle());

@@ -13,7 +13,7 @@ public class TaskController {
     @Autowired
     private TaskService taskService;
 
-    @GetMapping
+    @GetMapping("/all")
     public List<Task> getAllTasks() {
         return taskService.getAllTasks();
     }
