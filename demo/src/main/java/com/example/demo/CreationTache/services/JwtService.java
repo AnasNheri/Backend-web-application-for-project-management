@@ -13,9 +13,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
+@Service
 public class JwtService { //gérer les opérations sur le JWT (extraire les infos, vérifier la validité...)
 
-    private static final String SECRET_KEY ="..."; //Clé secrète utilisée pour signer et vérifier les JWT
+    private static final String SECRET_KEY = "KmA8U9bHLWqGo+alwRf4hBjcAhtciVuPSaINmKLkegQ="; //Clé secrète utilisée pour signer et vérifier les JWT
     public String extractUsername(String token) { //Méthode prévue pour extraire l’email ou le nom d’utilisateur depuis le token
         return extractClaim(token, Claims::getSubject);
     }
@@ -55,7 +56,6 @@ public class JwtService { //gérer les opérations sur le JWT (extraire les info
     private Date extractExpiration(String token) {
         return extractClaim(token, Claims::getExpiration);
     }
-
 
     private Claims extractAllClaims(String token){ //Elle sert à lire toutes les informations contenues dans un JWT (claims)
         return Jwts

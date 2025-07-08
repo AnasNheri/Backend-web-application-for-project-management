@@ -29,9 +29,8 @@ public class AuthenticationController {
         return ResponseEntity.ok(service.authenticate(request));
     }
 
-    // ✅ Méthode accessible uniquement aux utilisateurs avec le rôle "Manager"
     @GetMapping("/manager-data")
-    @PreAuthorize("hasRole('Manager')")
+    @PreAuthorize("hasRole('Manager')")// ✅ Méthode accessible uniquement aux utilisateurs avec le rôle "Manager"
     public ResponseEntity<String> managerOnlyEndpoint() {
         return ResponseEntity.ok("Hello Manager! You can see this.");
     }

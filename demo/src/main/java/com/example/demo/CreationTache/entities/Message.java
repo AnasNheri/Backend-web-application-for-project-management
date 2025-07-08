@@ -9,20 +9,20 @@ import java.util.Date;
 @Entity
 @Getter
 @Setter
+@Table(name="message")
 public class Message {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int message_id;
+    @Column(name = "message_id")
+    private Long message_id;
 
     private String content;
 
     private Date date;
 
-    @ManyToOne
-    private User sender;
 
-    @ManyToOne
-    private User recipient;
+
+
 }
 

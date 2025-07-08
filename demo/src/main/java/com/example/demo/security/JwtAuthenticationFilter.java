@@ -1,5 +1,4 @@
 package com.example.demo.security;
-
 import com.example.demo.CreationTache.services.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -15,7 +14,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-
 import java.io.IOException;
 
 @Component //rend cette classe utilisable automatiquement par Spring
@@ -51,19 +49,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter { //OncePerReq
                         null,
                         userDetails.getAuthorities()
                 );
-
                 authToken.setDetails(
                         new WebAuthenticationDetailsSource().buildDetails(request)
                 );
-
                 SecurityContextHolder.getContext().setAuthentication(authToken);
             }
-
             filterChain.doFilter(request, response);
 
         }
-
-
         filterChain.doFilter(request, response); // "continue le traitement normal de la requête", après avoir fait les vérifications.
     }
 }

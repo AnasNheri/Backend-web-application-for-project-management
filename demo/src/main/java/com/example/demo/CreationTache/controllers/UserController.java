@@ -1,7 +1,12 @@
 package com.example.demo.CreationTache.controllers;
+import com.example.demo.CreationTache.entities.Project;
+import com.example.demo.CreationTache.entities.Role;
 import com.example.demo.CreationTache.entities.User;
+import com.example.demo.CreationTache.repositories.ProjectRepository;
+import com.example.demo.CreationTache.repositories.UserRepository;
 import com.example.demo.CreationTache.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import com.example.demo.CreationTache.controllers.UserRequestDTO;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import java.util.List;
@@ -12,6 +17,12 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private ProjectRepository projectRepository;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @GetMapping
     public List<User> getAllUsers() {
@@ -26,9 +37,27 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<User> createUser(@RequestBody User user) {
-        User savedUser = userService.saveUser(user);
-        return ResponseEntity.ok(savedUser);
+    public ResponseEntity<?> createUser(@RequestBody UserRequestDTO dto) {
+        User user = new User();
+        user.setEmail(dto.getEmail());
+        user.setFirstname(dto.getFirstname());
+        user.setLastname(dto.getLastname());
+        user.setPassword(dto.getPassword());
+        user.setRole(Role.valueOf(dto.getRole()));
+/*
+        List<Project> projects = projectRepository.findAllById(dto.getProjectIds());
+        user.setProjects(projects);
+
+        // Mettre à jour la relation inverse (optionnel mais recommandé)
+        for (Project p : projects) {
+            List<User> members = p.getMembers();
+            if (!members.contains(user)) {
+                members.add(user);
+                projectRepository.save(p);  // <-- Sauvegarder la modification côté projet
+            }
+        }*/
+        userRepository.save(user);
+        return ResponseEntity.ok("User created");
     }
 
     @PutMapping("/{id}")

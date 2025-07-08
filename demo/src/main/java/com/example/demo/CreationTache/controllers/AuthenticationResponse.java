@@ -8,6 +8,8 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class AuthenticationResponse {
+public class AuthenticationResponse { //Retourner le token JWT après login ou inscription
+
+
     private String token;
 }

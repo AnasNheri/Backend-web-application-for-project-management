@@ -8,10 +8,7 @@ import java.util.List;
 
 @Repository
 public interface TaskRepository extends JpaRepository<Task, Long> {
+    List<Task> findByProject(Project project); // Trouver les tâches par projet
 
-    // Find all tasks by a specific project ID
-    List<Task> findByProjectId(Long projectId);
-
-    // Find all tasks assigned to a specific user
-    List<Task> findByAssignedTo(User user);
+    List<Task> findByAssignedTo(User user); // Trouver les tâches assignées à un utilisateur
 }

@@ -22,12 +22,13 @@ public class User implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "user_id")
-    private int user_id;
+    private Long user_id;
 
     @Column(nullable = false, unique = true)
     private String email;
 
     private String firstname;
+
     private String lastname;
 
     @Column(nullable = false)
@@ -36,6 +37,8 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING)
     private Role role;
 
+    @ManyToMany(mappedBy = "members")
+    private List<Project> projects;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

@@ -1,9 +1,12 @@
 package com.example.demo.CreationTache.entities;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
+import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 
@@ -11,10 +14,14 @@ import java.util.List;
 @Table(name = "projects")
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Project {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "project_id", nullable = false)
     private Long project_id;
 
     @Column(nullable = false)
@@ -26,7 +33,7 @@ public class Project {
 
     @ManyToMany
     @JoinTable(
-            name = "users",
+            name = "project_users", // table de jointure corrigée
             joinColumns = @JoinColumn(name = "project_id"),
             inverseJoinColumns = @JoinColumn(name = "user_id")
     )

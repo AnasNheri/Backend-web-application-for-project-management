@@ -7,7 +7,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1/democontroller")
-public class DemoController {
+public class DemoController { //Sert pour tester que le token est bien accepté dans les requêtes sécurisées
+
     @GetMapping
     public ResponseEntity<String> sayHello(){
         return ResponseEntity.ok("Helloooooo");

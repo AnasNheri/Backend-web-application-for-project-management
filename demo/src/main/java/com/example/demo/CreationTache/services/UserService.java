@@ -16,6 +16,9 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
 
     public User register(User user) {
+        if (userRepository.findByEmail(user.getEmail()).isPresent()) {
+            throw new RuntimeException("Email déjà utilisé");
+        }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
@@ -29,7 +32,6 @@ public class UserService {
         return userOpt.map(user -> passwordEncoder.matches(rawPassword, user.getPassword())).orElse(false);
     }
 
-    // ✅ Add these methods to fix red error in UserController
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }

@@ -8,8 +8,9 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class AuthenticationRequest {
+public class AuthenticationRequest { //Représenter les données reçues pendant le login
+
     private String email;
 
-    String password;
+    private String password;
 }

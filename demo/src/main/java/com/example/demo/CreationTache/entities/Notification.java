@@ -9,16 +9,18 @@ import java.util.Date;
 @Entity
 @Getter
 @Setter
+@Table(name="notification")
 public class Notification {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int notification_id;
+    @Column(name="notification_id")
+    private Long notification_id;
 
     private String content;
 
     private Date date;
-
+/*
     @ManyToOne
-    private User recipient;
+    private User recipient;*/
 }
